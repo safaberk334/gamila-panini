@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Menù — Gamila Panini</title>
+    <meta name="description" content="Menù digitale di Gamila Panini — Fresco Grigliato, il gusto che fa tornare. Lecco.">
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --red: #C8102E;
+            --red-deep: #8B0D1E;
+            --gold: #C9A84C;
+            --dark: #0a0a0a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ========== LOADER ========== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader img {
+            width: 160px;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+        }
+        .loader-bar {
+            width: 140px;
+            height: 2px;
+            background: #1a1a1a;
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .loader-bar::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 100%;
+            background: var(--red);
+            border-radius: 2px;
+            animation: loaderSlide 1s ease-in-out infinite;
+        }
+        @keyframes loaderPulse {
+            0%, 100% { opacity: 0.6; transform: scale(0.97); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes loaderSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(260%); }
+        }
+
+        /* ========== HEADER ========== */
+        .menu-header {
+            position: relative;
+            text-align: center;
+            padding: 32px 20px 18px;
+            background: linear-gradient(180deg, #111 0%, var(--dark) 100%);
+            overflow: hidden;
+        }
+        .menu-header::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(200,16,46,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .menu-header .brand-img {
+            width: 220px;
+            height: auto;
+            margin-bottom: 4px;
+            animation: headerFadeIn 1s ease 0.3s both;
+        }
+        .menu-header .divider-line {
+            width: 50px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+            margin: 8px auto;
+            animation: headerFadeIn 1s ease 0.5s both;
+        }
+        .menu-header .subtitle {
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #555;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 2px 0 0 0;
+            animation: headerFadeIn 1s ease 0.7s both;
+        }
+        @keyframes headerFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== STICKY NAV ========== */
+        .nav-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(200,16,46,0.12);
+            transition: all 0.3s ease;
+        }
+        .nav-wrapper.scrolled {
+            box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+            background: rgba(8,8,8,0.97);
+        }
+        .nav-scroll {
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 6px 10px;
+            gap: 4px;
+        }
+        .nav-scroll::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 8px 14px;
+            background: transparent;
+            border: 1.5px solid transparent;
+            border-radius: 20px;
+            color: #555;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+        .nav-btn:hover {
+            color: #aaa;
+            border-color: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+        }
+        .nav-btn.active {
+            color: #fff;
+            border-color: var(--red);
+            background: rgba(200,16,46,0.1);
+            box-shadow: 0 0 12px rgba(200,16,46,0.15);
+        }
+
+        /* ========== MENU CONTENT ========== */
+        .menu-content {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .menu-section {
+            position: relative;
+            background: #000;
+            line-height: 0;
+            font-size: 0;
+        }
+
+        .menu-page {
+            width: 100%;
+            display: block;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .menu-page.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== SECTION DIVIDERS ========== */
+        .section-divider {
+            text-align: center;
+            padding: 10px 20px;
+            position: relative;
+        }
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 20%;
+            right: 20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(200,16,46,0.25), transparent);
+        }
+
+        /* ========== FOOTER ========== */
+        .menu-footer {
+            text-align: center;
+            padding: 30px 20px 40px;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 10px;
+        }
+        .menu-footer .allergen-note {
+            font-size: 0.7rem;
+            color: #555;
+            line-height: 1.6;
+            max-width: 340px;
+            margin: 0 auto 16px;
+        }
+        .menu-footer .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #444;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .menu-footer .brand-link:hover { color: var(--red); }
+        .menu-footer .brand-link img {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        /* ========== SCROLL TO TOP ========== */
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(200,16,46,0.85);
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 90;
+            box-shadow: 0 4px 15px rgba(200,16,46,0.3);
+        }
+        .scroll-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-top:active { transform: scale(0.9); }
+
+        /* ========== GRAIN OVERLAY ========== */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 430px) {
+            .nav-btn { padding: 8px 12px; font-size: 0.62rem; letter-spacing: 0.5px; }
+        }
+        @media (min-width: 768px) {
+            .menu-content { max-width: 600px; }
+            .nav-scroll { justify-content: center; }
+            .menu-header { padding: 40px 20px 24px; }
+            .menu-header .brand-img { width: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <img src="img/logo-full.png" alt="Gamila Panini">
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="menu-header">
+        <img class="brand-img" src="img/brand.png" alt="Gamila Panini">
+        <div class="divider-line"></div>
+        <h1 class="subtitle">Menu Digitale</h1>
+    </div>
+
+    <!-- STICKY NAV -->
+    <div class="nav-wrapper" id="navWrapper">
+        <div class="nav-scroll">
+            <button class="nav-btn active" data-target="cover">Home</button>
+            <button class="nav-btn" data-target="allergeni">Allergeni</button>
+            <button class="nav-btn" data-target="manzo">Manzo</button>
+            <button class="nav-btn" data-target="pollo">Pollo</button>
+            <button class="nav-btn" data-target="piatti">Piatti</button>
+            <button class="nav-btn" data-target="vegetariano">Vegetariano</button>
+            <button class="nav-btn" data-target="snax">Snax</button>
+            <button class="nav-btn" data-target="bibite">Bibite</button>
+        </div>
+    </div>
+
+    <!-- MENU CONTENT -->
+    <div class="menu-content">
+        <div class="menu-section" id="cover">
+            <img class="menu-page" src="img/page-1.jpg" alt="Gamila Panini — Copertina" loading="eager">
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="menu-section" id="allergeni">
+            <img class="menu-page" src="img/page-2.jpg" alt="Elenco Allergeni" loading="lazy">
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="menu-section" id="manzo">
+            <img class="menu-page" src="img/page-3.jpg" alt="Manzo" loading="lazy">
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="menu-section" id="pollo">
+            <img class="menu-page" src="img/page-4.jpg" alt="Pollo" loading="lazy">
+            <img class="menu-page" src="img/page-5.jpg" alt="Pollo — continua" loading="lazy">
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="menu-section" id="piatti">
+            <img class="menu-page" src="img/page-6.jpg" alt="Piatti" loading="lazy">
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="menu-section" id="vegetariano">
+            <img class="menu-page" src="img/page-7.jpg" alt="Vegetariano e Vegano" loading="lazy">
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="menu-section" id="snax">
+            <img class="menu-page" src="img/page-8.jpg" alt="Snax" loading="lazy">
+        </div>
+
+        <div class="menu-section" id="bibite">
+            <img class="menu-page" src="img/page-9.jpg" alt="Snax e Bibite" loading="lazy">
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="menu-footer">
+        <p class="allergen-note">
+            (*) Prodotto surgelato. (1,2,3...) Tabella dei principali allergeni.<br>
+            Per qualsiasi informazione sugli allergeni, chiedi al nostro personale.
+        </p>
+        <a href="../" class="brand-link">
+            <img src="img/logo-full.png" alt="Gamila Panini" style="height:28px;width:auto;">
+            gamilapanini.it
+        </a>
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-top" id="scrollTop" aria-label="Torna su">&#8593;</button>
+
+    <script>
+        // === LOADER ===
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 600);
+        });
+        // Fallback: hide loader after 3s max
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+        }, 3000);
+
+        // === INTERSECTION OBSERVER — fade in pages ===
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.menu-page').forEach(img => observer.observe(img));
+
+        // === STICKY NAV — active state on scroll ===
+        const sections = document.querySelectorAll('.menu-section');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const navWrapper = document.getElementById('navWrapper');
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navBtns.forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.target === id);
+                    });
+                    // Auto-scroll nav to active button
+                    const activeBtn = document.querySelector(`.nav-btn[data-target="${id}"]`);
+                    if (activeBtn) {
+                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                }
+            });
+        }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+
+        sections.forEach(sec => sectionObserver.observe(sec));
+
+        // === NAV CLICK ===
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target);
+                if (target) {
+                    const navH = navWrapper.offsetHeight;
+                    const y = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // === NAV SHADOW ON SCROLL ===
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    navWrapper.classList.toggle('scrolled', window.scrollY > 100);
+                    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 600);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // === SCROLL TO TOP ===
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
