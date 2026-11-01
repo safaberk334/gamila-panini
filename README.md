@@ -2,6 +2,8 @@
 
 Sito ufficiale di **Gamila Ristorante** (Piatti · Burger · Pollo, 100% Halal), Piazza XX Settembre 37, Lecco.
 
+![Gamila Ristorante](screenshot.png)
+
 **Live:** [gamilapanini.it](https://gamilapanini.it) · **Menù (QR dei tavoli):** [gamilapanini.it/menu/](https://gamilapanini.it/menu/)
 
 ## Contenuto
