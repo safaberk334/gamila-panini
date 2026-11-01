@@ -1,475 +1,142 @@
 <!DOCTYPE html>
-<html lang="it">
+<!-- Designed & developed by Safa Berk Işık — safaberk334@gmail.com -->
+<html lang="it" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Menù — Gamila Panini</title>
-    <meta name="description" content="Menù digitale di Gamila Panini — Fresco Grigliato, il gusto che fa tornare. Lecco.">
-    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-    <link rel="icon" href="../favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --red: #C8102E;
-            --red-deep: #8B0D1E;
-            --gold: #C9A84C;
-            --dark: #0a0a0a;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: var(--dark);
-            color: #fff;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* ========== LOADER ========== */
-        .loader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: var(--dark);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-        .loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .loader img {
-            width: 160px;
-            animation: loaderPulse 1.2s ease-in-out infinite;
-        }
-        .loader-bar {
-            width: 140px;
-            height: 2px;
-            background: #1a1a1a;
-            border-radius: 2px;
-            margin-top: 20px;
-            overflow: hidden;
-        }
-        .loader-bar::after {
-            content: '';
-            display: block;
-            width: 60%;
-            height: 100%;
-            background: var(--red);
-            border-radius: 2px;
-            animation: loaderSlide 1s ease-in-out infinite;
-        }
-        @keyframes loaderPulse {
-            0%, 100% { opacity: 0.6; transform: scale(0.97); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-        @keyframes loaderSlide {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(260%); }
-        }
-
-        /* ========== HEADER ========== */
-        .menu-header {
-            position: relative;
-            text-align: center;
-            padding: 32px 20px 18px;
-            background: linear-gradient(180deg, #111 0%, var(--dark) 100%);
-            overflow: hidden;
-        }
-        .menu-header::before {
-            content: '';
-            position: absolute;
-            top: -40%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(200,16,46,0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .menu-header .brand-img {
-            width: 220px;
-            height: auto;
-            margin-bottom: 4px;
-            animation: headerFadeIn 1s ease 0.3s both;
-        }
-        .menu-header .divider-line {
-            width: 50px;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, var(--red), transparent);
-            margin: 8px auto;
-            animation: headerFadeIn 1s ease 0.5s both;
-        }
-        .menu-header .subtitle {
-            font-size: 0.65rem;
-            font-weight: 400;
-            color: #555;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin: 2px 0 0 0;
-            animation: headerFadeIn 1s ease 0.7s both;
-        }
-        @keyframes headerFadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ========== STICKY NAV ========== */
-        .nav-wrapper {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(10,10,10,0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(200,16,46,0.12);
-            transition: all 0.3s ease;
-        }
-        .nav-wrapper.scrolled {
-            box-shadow: 0 4px 24px rgba(0,0,0,0.6);
-            background: rgba(8,8,8,0.97);
-        }
-        .nav-scroll {
-            display: flex;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            padding: 6px 10px;
-            gap: 4px;
-        }
-        .nav-scroll::-webkit-scrollbar { display: none; }
-
-        .nav-btn {
-            flex-shrink: 0;
-            padding: 8px 14px;
-            background: transparent;
-            border: 1.5px solid transparent;
-            border-radius: 20px;
-            color: #555;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            white-space: nowrap;
-        }
-        .nav-btn:hover {
-            color: #aaa;
-            border-color: rgba(255,255,255,0.08);
-            background: rgba(255,255,255,0.03);
-        }
-        .nav-btn.active {
-            color: #fff;
-            border-color: var(--red);
-            background: rgba(200,16,46,0.1);
-            box-shadow: 0 0 12px rgba(200,16,46,0.15);
-        }
-
-        /* ========== MENU CONTENT ========== */
-        .menu-content {
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 0;
-        }
-
-        .menu-section {
-            position: relative;
-            background: #000;
-            line-height: 0;
-            font-size: 0;
-        }
-
-        .menu-page {
-            width: 100%;
-            display: block;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .menu-page.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ========== SECTION DIVIDERS ========== */
-        .section-divider {
-            text-align: center;
-            padding: 10px 20px;
-            position: relative;
-        }
-        .section-divider::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 20%;
-            right: 20%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(200,16,46,0.25), transparent);
-        }
-
-        /* ========== FOOTER ========== */
-        .menu-footer {
-            text-align: center;
-            padding: 30px 20px 40px;
-            border-top: 1px solid #1a1a1a;
-            margin-top: 10px;
-        }
-        .menu-footer .allergen-note {
-            font-size: 0.7rem;
-            color: #555;
-            line-height: 1.6;
-            max-width: 340px;
-            margin: 0 auto 16px;
-        }
-        .menu-footer .brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            color: #444;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        .menu-footer .brand-link:hover { color: var(--red); }
-        .menu-footer .brand-link img {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            opacity: 0.6;
-        }
-
-        /* ========== SCROLL TO TOP ========== */
-        .scroll-top {
-            position: fixed;
-            bottom: 24px;
-            right: 20px;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(200,16,46,0.85);
-            border: none;
-            color: #fff;
-            font-size: 1.1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-            z-index: 90;
-            box-shadow: 0 4px 15px rgba(200,16,46,0.3);
-        }
-        .scroll-top.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .scroll-top:active { transform: scale(0.9); }
-
-        /* ========== GRAIN OVERLAY ========== */
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1000;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        }
-
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 430px) {
-            .nav-btn { padding: 8px 12px; font-size: 0.62rem; letter-spacing: 0.5px; }
-        }
-        @media (min-width: 768px) {
-            .menu-content { max-width: 600px; }
-            .nav-scroll { justify-content: center; }
-            .menu-header { padding: 40px 20px 24px; }
-            .menu-header .brand-img { width: 220px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menù — Gamila Ristorante Lecco</title>
+  <meta name="description" content="Il menù completo di Gamila Ristorante a Lecco: piatti, burger di manzo, panini di pollo, vegetariano e vegano, snack, bevande. 100% Halal. Prezzi e allergeni.">
+  <link rel="canonical" href="https://gamilapanini.it/menu/">
+  <meta name="theme-color" content="#F9F1E6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menù — Gamila Ristorante Lecco">
+  <meta property="og:description" content="Piatti, burger, pollo, vegetariano, snack e bevande. 100% Halal, preparato a mano ogni giorno.">
+  <meta property="og:url" content="https://gamilapanini.it/menu/">
+  <meta property="og:image" content="https://gamilapanini.it/img/brand/og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="preload" href="/assets/fonts/norican-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=6">
 </head>
-<body>
+<body class="has-mbar">
+<!-- @header -->
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="lockup" href="/">
+      <img class="lockup__emblem" src="/img/brand/gamila-emblem-160.webp" srcset="/img/brand/gamila-emblem-160.webp 160w, /img/brand/gamila-emblem-360.webp 360w" sizes="64px" width="160" height="136" alt="">
+      <span class="lockup__text">
+        <span class="lockup__name"><span class="long">GAMILA RISTORANTE</span><span class="short">GAMILA</span></span>
+        <span class="lockup__tag">PIATTI <b>·</b> BURGER <b>·</b> POLLO</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Principale">
+      <div class="nav__panel" id="nav-panel">
+        <ul class="nav__links">
+          <li><a href="/#chi-siamo">Chi siamo</a></li>
+          <li><a href="/#piatti">I nostri piatti</a></li>
+          <li><a href="/#dove-siamo">Dove siamo</a></li>
+          <li><a href="/#prenota">Prenota</a></li>
+        </ul>
+      </div>
+      <a class="btn btn--primary btn--sm" href="/menu/">Menù</a>
+      <button class="burger" type="button" aria-controls="nav-panel" aria-expanded="false" aria-label="Apri il menu di navigazione"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#list"/></svg></button>
+    </nav>
+  </div>
+</header>
+<!-- /@header -->
 
-    <!-- LOADER -->
-    <div class="loader" id="loader">
-        <img src="img/logo-full.png" alt="Gamila Panini">
-        <div class="loader-bar"></div>
+<main id="main">
+  <section class="mhero">
+    <div class="wrap">
+      <h1>Il Nostro Menù</h1>
+      <svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg>
+      <p class="mhero__facts">
+        <span><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#patch-check-fill"/></svg><span>Carne 100% Halal</span></span>
+        <span><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#fire"/></svg><span>Preparato a mano ogni giorno</span></span>
+        <span><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#scooter"/></svg><span>Consegna a domicilio gratuita</span></span>
+      </p>
+      <a class="mhero__promo" href="#promo"><span>Promo pranzo lun–gio</span> <b>da 10,90 €</b></a>
     </div>
+  </section>
 
-    <!-- HEADER -->
-    <div class="menu-header">
-        <img class="brand-img" src="img/brand.png" alt="Gamila Panini">
-        <div class="divider-line"></div>
-        <h1 class="subtitle">Menu Digitale</h1>
-    </div>
+<!-- @menu -->
+  <nav class="mtabs" aria-label="Categorie del menù"><div class="wrap mtabs__in"><a href="#piatti">Piatti</a><a href="#manzo">Manzo</a><a href="#pollo">Pollo</a><a href="#vegetariano">Vegetariano</a><a href="#snack">Snack</a><a href="#promo">Promo</a><a href="#bevande">Bevande</a><a href="#allergeni">Allergeni</a></div></nav>
+  <section class="mcat" id="piatti" aria-labelledby="h-piatti"><div class="wrap"><div class="mcat__head"><div><h2 id="h-piatti">Piatti</h2><svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg></div><p>Ingredienti freschi e di prima qualità, preparati ogni giorno con cura e passione.</p></div><ul class="mlist"><li class="mitem" id="i-tikka-riso-verdure"><div class="mitem__img"><img src="/img/food/tikka-riso-verdure-sm.webp" srcset="/img/food/tikka-riso-verdure-sm.webp 362w, /img/food/tikka-riso-verdure-lg.webp 740w" sizes="132px" width="362" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Tikka Riso Verdure</h3><p>Riso basmati con zucchine e carote, insalate miste, filetti di pollo in marinatura tandoori piccante.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>7, 10</b></summary><ul><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">11,90 €</span></div></li><li class="mitem" id="i-dawa-riso"><div class="mitem__img"><img src="/img/food/dawa-riso-sm.webp" srcset="/img/food/dawa-riso-sm.webp 350w, /img/food/dawa-riso-lg.webp 717w" sizes="132px" width="350" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Dawa Riso</h3><p>Riso basmati con filini di pasta, insalate miste, filetti di pollo marinati al pepe e limone.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">11,90 €</span></div></li><li class="mitem" id="i-cairo-mix"><div class="mitem__img"><img src="/img/food/cairo-mix-sm.webp" srcset="/img/food/cairo-mix-sm.webp 356w, /img/food/cairo-mix-lg.webp 727w" sizes="132px" width="356" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Cairo Mix</h3><p>Riso basmati con filini di pasta, insalate miste, straccetti di hamburger di manzo grigliato.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">12,60 €</span></div></li><li class="mitem" id="i-gamila-grill"><div class="mitem__img"><img src="/img/food/gamila-grill-sm.webp" srcset="/img/food/gamila-grill-sm.webp 440w, /img/food/gamila-grill-lg.webp 900w" sizes="132px" width="440" height="341" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Gamila Grill</h3><p>Filetti di pollo grigliati marinati al pepe e limone, verdure miste grigliate, crema di ceci.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>10, 11</b></summary><ul><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">10,90 €</span></div></li><li class="mitem" id="i-verdure-tikka"><div class="mitem__img"><img src="/img/food/verdure-tikka-sm.webp" srcset="/img/food/verdure-tikka-sm.webp 440w, /img/food/verdure-tikka-lg.webp 900w" sizes="132px" width="440" height="345" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Verdure Tikka</h3><p>Verdure miste grigliate, filetti di pollo grigliati piccanti.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>7, 10</b></summary><ul><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">9,80 €</span></div></li><li class="mitem" id="i-homos-tikka"><div class="mitem__img"><img src="/img/food/homos-tikka-sm.webp" srcset="/img/food/homos-tikka-sm.webp 440w, /img/food/homos-tikka-lg.webp 900w" sizes="132px" width="440" height="390" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Homos Tikka</h3><p>Crema di ceci fresca, filetti di pollo grigliati piccanti.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>7, 10, 11</b></summary><ul><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">9,80 €</span></div></li><li class="mitem" id="i-insalata-pollo"><div class="mitem__img"><img src="/img/food/insalata-pollo-sm.webp" srcset="/img/food/insalata-pollo-sm.webp 440w, /img/food/insalata-pollo-lg.webp 900w" sizes="132px" width="440" height="317" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Insalata con Pollo</h3><p>Insalate miste, mozzarelle, pomodorini, olive verdi, cotoletta di pollo fritta.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">8,60 €</span></div></li><li class="mitem" id="i-insalata-tikka"><div class="mitem__img"><img src="/img/food/insalata-tikka-sm.webp" srcset="/img/food/insalata-tikka-sm.webp 440w, /img/food/insalata-tikka-lg.webp 900w" sizes="132px" width="440" height="282" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Insalata con Tikka</h3><p>Insalate miste, mozzarelle, pomodorini, olive verdi, filetti di pollo grigliati piccanti.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>7, 10</b></summary><ul><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">9,60 €</span></div></li><li class="mitem" id="i-chicken-tikka"><div class="mitem__img"><img src="/img/food/chicken-tikka-sm.webp" srcset="/img/food/chicken-tikka-sm.webp 440w, /img/food/chicken-tikka-lg.webp 900w" sizes="132px" width="440" height="282" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Chicken Tikka</h3><p>Filetti di pollo grigliati in marinatura tandoori piccante, serviti con pane.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>7, 10</b></summary><ul><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">8,60 €</span></div></li></ul></div></section>
+  <section class="mcat" id="manzo" aria-labelledby="h-manzo"><div class="wrap"><div class="mcat__head"><div><h2 id="h-manzo">Manzo</h2><svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg></div><p>Pura carne piemontese macinata fresca ogni giorno.</p></div><div class="mcols" aria-hidden="true"><span>Singolo</span><span><span>Menù</span><em>+ patatine e bibita</em></span></div><ul class="mlist"><li class="mitem" id="i-il-famoso"><div class="mitem__img"><img src="/img/food/il-famoso-sm.webp" srcset="/img/food/il-famoso-sm.webp 373w, /img/food/il-famoso-lg.webp 763w" sizes="132px" width="373" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Il Famoso</h3><p>Pane tostato al burro, 130 g di carne fresca, insalata, pomodori, cipolle, cheddar, cetrioli sottaceto, cipolla croccante, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,20 €</span><span class="price price--combo"><small>Menù</small>13,20 €</span></div></li><li class="mitem" id="i-stick-beef"><div class="mitem__img"><img src="/img/food/stick-beef-sm.webp" srcset="/img/food/stick-beef-sm.webp 370w, /img/food/stick-beef-lg.webp 757w" sizes="132px" width="370" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Stick Beef</h3><p>Pane tostato al burro, 130 g di carne fresca, insalata, pomodori, cipolle grigliate, cheddar, stick di mozzarella*, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,70 €</span><span class="price price--combo"><small>Menù</small>13,70 €</span></div></li><li class="mitem" id="i-rings-beef"><div class="mitem__img"><img src="/img/food/rings-beef-sm.webp" srcset="/img/food/rings-beef-sm.webp 373w, /img/food/rings-beef-lg.webp 762w" sizes="132px" width="373" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Rings Beef</h3><p>Pane tostato al burro, 130 g di carne fresca, insalata, pomodori, cheddar, onion rings*, cetrioli sottaceto, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,70 €</span><span class="price price--combo"><small>Menù</small>13,70 €</span></div></li><li class="mitem" id="i-oriental-beef"><div class="mitem__img"><img src="/img/food/oriental-beef-sm.webp" srcset="/img/food/oriental-beef-sm.webp 440w, /img/food/oriental-beef-lg.webp 900w" sizes="132px" width="440" height="430" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Oriental Beef</h3><p>Pane ai semi tostato al burro, 130 g di carne fresca, insalata, pomodori, cipolle grigliate, cheddar, frittelle di patate*, cetrioli sottaceto, cipolla croccante, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,80 €</span><span class="price price--combo"><small>Menù</small>13,80 €</span></div></li><li class="mitem" id="i-il-potere"><div class="mitem__img"><img src="/img/food/il-potere-sm.webp" srcset="/img/food/il-potere-sm.webp 440w, /img/food/il-potere-lg.webp 900w" sizes="132px" width="440" height="433" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Il Potere</h3><p>Pane tostato al burro, 130 g di carne fresca, rucola, pomodori, cipolle, cheddar, jalapeño, salsa barbecue, salsa burger.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,70 €</span><span class="price price--combo"><small>Menù</small>13,70 €</span></div></li><li class="mitem" id="i-big-bite"><div class="mitem__img"><img src="/img/food/big-bite-sm.webp" srcset="/img/food/big-bite-sm.webp 440w, /img/food/big-bite-lg.webp 900w" sizes="132px" width="440" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Big Bite</h3><p>Pane ai semi tostato al burro, doppia carne fresca, insalata, pomodori, cipolle, doppio cheddar, cetrioli sottaceto, cipolla croccante, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>10,70 €</span><span class="price price--combo"><small>Menù</small>14,70 €</span></div></li><li class="mitem" id="i-beef-boss"><div class="mitem__img"><img src="/img/food/beef-boss-sm.webp" srcset="/img/food/beef-boss-sm.webp 440w, /img/food/beef-boss-lg.webp 900w" sizes="132px" width="440" height="293" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Beef Boss</h3><p>Pane conchiglia tostato*, 130 g di carne fresca, insalata, pomodori, jalapeño, parmigiano, cipolla croccante, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,90 €</span><span class="price price--combo"><small>Menù</small>13,90 €</span></div></li><li class="mitem" id="i-protein"><div class="mitem__img"><img src="/img/food/protein-sm.webp" srcset="/img/food/protein-sm.webp 440w, /img/food/protein-lg.webp 900w" sizes="132px" width="440" height="293" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Protein</h3><p>Senza pane: avvolto nell&#x27;insalata, 130 g di carne fresca, pomodori, cipolle grigliate, cheddar, cetrioli sottaceto, salse.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>3, 6, 7, 10</b></summary><ul><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,20 €</span><span class="price price--combo"><small>Menù</small>13,20 €</span></div></li></ul></div></section>
+  <section class="mcat" id="pollo" aria-labelledby="h-pollo"><div class="wrap"><div class="mcat__head"><div><h2 id="h-pollo">Pollo</h2><svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg></div><p>I nostri esclusivi panini con pollo fresco: un gusto irresistibile in ogni morso.</p></div><div class="mcols" aria-hidden="true"><span>Singolo</span><span><span>Menù</span><em>+ patatine e bibita</em></span></div><ul class="mlist"><li class="mitem" id="i-il-simpatico"><div class="mitem__img"><img src="/img/food/il-simpatico-sm.webp" srcset="/img/food/il-simpatico-sm.webp 440w, /img/food/il-simpatico-lg.webp 900w" sizes="132px" width="440" height="251" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Il Simpatico</h3><p>Pane al sesamo*, cotoletta di pollo fritta, insalata, cheddar, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,20 €</span><span class="price price--combo"><small>Menù</small>12,20 €</span></div></li><li class="mitem" id="i-royal"><div class="mitem__img"><img src="/img/food/royal-sm.webp" srcset="/img/food/royal-sm.webp 440w, /img/food/royal-lg.webp 900w" sizes="132px" width="440" height="297" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Royal</h3><p>Pane al sesamo*, cotoletta di pollo fritta, frittelle di patate*, insalata, cheddar, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,90 €</span><span class="price price--combo"><small>Menù</small>12,90 €</span></div></li><li class="mitem" id="i-oro-baguette"><div class="mitem__img"><img src="/img/food/oro-baguette-sm.webp" srcset="/img/food/oro-baguette-sm.webp 440w, /img/food/oro-baguette-lg.webp 900w" sizes="132px" width="440" height="234" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Oro Baguette</h3><p>Baguette*, pollo fritto, insalata, pomodoro, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,80 €</span><span class="price price--combo"><small>Menù</small>12,80 €</span></div></li><li class="mitem" id="i-croccante-wrap"><div class="mitem__img"><img src="/img/food/croccante-wrap-sm.webp" srcset="/img/food/croccante-wrap-sm.webp 440w, /img/food/croccante-wrap-lg.webp 900w" sizes="132px" width="440" height="222" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Croccante Wrap</h3><p>Piadina con pollo fritto, insalata, pomodoro, cheddar, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,20 €</span><span class="price price--combo"><small>Menù</small>12,20 €</span></div></li><li class="mitem" id="i-fumo-rosso"><div class="mitem__img"><img src="/img/food/fumo-rosso-sm.webp" srcset="/img/food/fumo-rosso-sm.webp 440w, /img/food/fumo-rosso-lg.webp 900w" sizes="132px" width="440" height="232" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Fumo Rosso</h3><p>Baguette*, filetti di pollo grigliati in marinatura tandoori piccante, insalata, pomodoro, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,40 €</span><span class="price price--combo"><small>Menù</small>13,40 €</span></div></li><li class="mitem" id="i-la-passione"><div class="mitem__img"><img src="/img/food/la-passione-sm.webp" srcset="/img/food/la-passione-sm.webp 440w, /img/food/la-passione-lg.webp 900w" sizes="132px" width="440" height="234" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>La Passione</h3><p>Piadina con filetti di pollo grigliati in marinatura tandoori piccante, insalata, pomodoro, cheddar, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,80 €</span><span class="price price--combo"><small>Menù</small>12,80 €</span></div></li><li class="mitem" id="i-vulcano"><div class="mitem__img"><img src="/img/food/vulcano-sm.webp" srcset="/img/food/vulcano-sm.webp 440w, /img/food/vulcano-lg.webp 900w" sizes="132px" width="440" height="332" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Vulcano</h3><p>Pane al sesamo*, filetti di pollo grigliati in marinatura tandoori piccante, rucola, cipolle, cheddar, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,80 €</span><span class="price price--combo"><small>Menù</small>12,80 €</span></div></li><li class="mitem" id="i-old-secret"><div class="mitem__img"><img src="/img/food/old-secret-sm.webp" srcset="/img/food/old-secret-sm.webp 440w, /img/food/old-secret-lg.webp 900w" sizes="132px" width="440" height="440" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Old Secret</h3><p>Pane ai semi tostato al burro, filetti di pollo grigliati marinati al pepe e limone, rucola, pomodoro, cipolle grigliate, cheddar, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,00 €</span><span class="price price--combo"><small>Menù</small>13,00 €</span></div></li><li class="mitem" id="i-chicken-boss"><div class="mitem__img"><img src="/img/food/chicken-boss-sm.webp" srcset="/img/food/chicken-boss-sm.webp 440w, /img/food/chicken-boss-lg.webp 900w" sizes="132px" width="440" height="279" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Chicken Boss</h3><p>Pane conchiglia tostato*, filetti di pollo grigliati marinati al pepe e limone, insalata, pomodori, jalapeño, parmigiano, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,40 €</span><span class="price price--combo"><small>Menù</small>13,40 €</span></div></li><li class="mitem" id="i-top-baguette"><div class="mitem__img"><img src="/img/food/top-baguette-sm.webp" srcset="/img/food/top-baguette-sm.webp 440w, /img/food/top-baguette-lg.webp 900w" sizes="132px" width="440" height="232" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Top Baguette</h3><p>Baguette*, filetti di pollo grigliati marinati al pepe e limone, insalata, pomodoro, maionese.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,40 €</span><span class="price price--combo"><small>Menù</small>13,40 €</span></div></li></ul><div class="kids"><div><div class="kids__title"><h3 class="brush">Menù Bimbi</h3></div><span>Scegli tra:</span><ul><li>Chicken Burger*</li><li>4 nuggets di pollo*</li><li>6 popcorn di pollo*</li></ul><p class="kids__plus">+ bibita, patatine* e una sorpresa</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3, 6, 7, 10, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>10</b> <span>Senape</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><span class="price">8,00 €</span></div></div></section>
+  <section class="mcat" id="vegetariano" aria-labelledby="h-vegetariano"><div class="wrap"><div class="mcat__head"><div><h2 id="h-vegetariano">Vegetariano &amp; Vegano</h2><svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg></div><p>Falafel, crema di ceci e verdure grigliate, sempre fresche.</p></div><div class="mcols" aria-hidden="true"><span>Singolo</span><span><span>Menù</span><em>+ patatine e bibita</em></span></div><ul class="mlist"><li class="mitem" id="i-taamea-burger"><div class="mitem__img"><img src="/img/food/taamea-burger-sm.webp" srcset="/img/food/taamea-burger-sm.webp 440w, /img/food/taamea-burger-lg.webp 900w" sizes="132px" width="440" height="396" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Taamea Burger</h3><p>Pane tostato al burro, polpette di fave*, insalata, pomodoro, cipolle, salsa allo yogurt.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 6, 7, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,00 €</span><span class="price price--combo"><small>Menù</small>12,00 €</span></div></li><li class="mitem" id="i-taamea-wrap"><div class="mitem__img"><img src="/img/food/taamea-wrap-sm.webp" srcset="/img/food/taamea-wrap-sm.webp 440w, /img/food/taamea-wrap-lg.webp 900w" sizes="132px" width="440" height="323" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Taamea Wrap</h3><p>Piadina con polpette di fave*, insalata, pomodoro, cipolle, salsa allo yogurt.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 6, 7, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>6</b> <span>Soia</span></li><li><b>7</b> <span>Latte</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,00 €</span><span class="price price--combo"><small>Menù</small>12,00 €</span></div></li><li class="mitem" id="i-gamila-vegano"><div class="mitem__img"><img src="/img/food/gamila-vegano-sm.webp" srcset="/img/food/gamila-vegano-sm.webp 440w, /img/food/gamila-vegano-lg.webp 900w" sizes="132px" width="440" height="240" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Gamila Vegano</h3><p>Piadina con polpette di fave*, crema di ceci fresca, insalata, pomodoro, zucchine grigliate.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 6, 9, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>6</b> <span>Soia</span></li><li><b>9</b> <span>Sedano</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>8,50 €</span><span class="price price--combo"><small>Menù</small>12,50 €</span></div></li><li class="mitem" id="i-speciale-vegano"><div class="mitem__img"><img src="/img/food/speciale-vegano-sm.webp" srcset="/img/food/speciale-vegano-sm.webp 440w, /img/food/speciale-vegano-lg.webp 900w" sizes="132px" width="440" height="283" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Speciale Vegano</h3><p>Crema di ceci fresca, polpette di fave*, verdure miste grigliate.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 6, 9, 11</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>6</b> <span>Soia</span></li><li><b>9</b> <span>Sedano</span></li><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>9,40 €</span><span class="price" aria-hidden="true"></span></div></li><li class="mitem" id="i-insalata-mista"><div class="mitem__img"><img src="/img/food/insalata-mista-sm.webp" srcset="/img/food/insalata-mista-sm.webp 440w, /img/food/insalata-mista-lg.webp 900w" sizes="132px" width="440" height="415" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Insalata Mista</h3><p>Insalata, pomodoro, prezzemolo fresco, olio d&#x27;oliva, limone, sale.</p></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>5,50 €</span><span class="price" aria-hidden="true"></span></div></li><li class="mitem" id="i-verdure-grigliate"><div class="mitem__img"><img src="/img/food/verdure-grigliate-sm.webp" srcset="/img/food/verdure-grigliate-sm.webp 440w, /img/food/verdure-grigliate-lg.webp 900w" sizes="132px" width="440" height="342" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Verdure Grigliate</h3><p>Melanzane, zucchine, peperoni.</p></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>6,50 €</span><span class="price" aria-hidden="true"></span></div></li><li class="mitem" id="i-homos"><div class="mitem__img"><img src="/img/food/homos-sm.webp" srcset="/img/food/homos-sm.webp 440w, /img/food/homos-lg.webp 900w" sizes="132px" width="440" height="318" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Homos</h3><p>Crema di ceci fresca.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>11</b></summary><ul><li><b>11</b> <span>Sesamo</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>5,50 €</span><span class="price" aria-hidden="true"></span></div></li><li class="mitem" id="i-riso-classico"><div class="mitem__img"><img src="/img/food/riso-classico-sm.webp" srcset="/img/food/riso-classico-sm.webp 440w, /img/food/riso-classico-lg.webp 900w" sizes="132px" width="440" height="365" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Riso Classico</h3><p>Riso basmati con filini di pasta.</p><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1</b></summary><ul><li><b>1</b> <span>Glutine</span></li></ul></details></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>6,00 €</span><span class="price" aria-hidden="true"></span></div></li><li class="mitem" id="i-riso-verdure"><div class="mitem__img"><img src="/img/food/riso-verdure-sm.webp" srcset="/img/food/riso-verdure-sm.webp 440w, /img/food/riso-verdure-lg.webp 900w" sizes="132px" width="440" height="396" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Riso Verdure</h3><p>Riso basmati con zucchine e carote.</p></div><div class="mitem__prices"><span class="price price--single"><small>Singolo</small>6,50 €</span><span class="price" aria-hidden="true"></span></div></li></ul></div></section>
+  <section class="mcat" id="snack" aria-labelledby="h-snack"><div class="wrap"><div class="mcat__head"><div><h2 id="h-snack">Snack</h2><svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg></div><p>Da gustare da soli o da condividere.</p></div><ul class="mlist"><li class="mitem" id="i-patatine-fritte"><div class="mitem__img"><img src="/img/food/patatine-fritte-sm.webp" srcset="/img/food/patatine-fritte-sm.webp 440w, /img/food/patatine-fritte-lg.webp 900w" sizes="132px" width="440" height="328" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Patatine Fritte*</h3></div><div class="mitem__prices"><span class="price price--combo">3,50 €</span></div></li><li class="mitem" id="i-patatine-twister"><div class="mitem__img"><img src="/img/food/patatine-twister-sm.webp" srcset="/img/food/patatine-twister-sm.webp 440w, /img/food/patatine-twister-lg.webp 900w" sizes="132px" width="440" height="277" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Patatine Twister*</h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1</b></summary><ul><li><b>1</b> <span>Glutine</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">4,50 €</span></div></li><li class="mitem" id="i-patatine-wedges"><div class="mitem__img"><img src="/img/food/patatine-wedges-sm.webp" srcset="/img/food/patatine-wedges-sm.webp 440w, /img/food/patatine-wedges-lg.webp 533w" sizes="132px" width="440" height="288" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Patatine Wedges*</h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1</b></summary><ul><li><b>1</b> <span>Glutine</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">4,50 €</span></div></li><li class="mitem" id="i-patate-dippers"><div class="mitem__img"><img src="/img/food/patate-dippers-sm.webp" srcset="/img/food/patate-dippers-sm.webp 440w, /img/food/patate-dippers-lg.webp 900w" sizes="132px" width="440" height="239" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Patate Dippers*</h3></div><div class="mitem__prices"><span class="price price--combo">4,50 €</span></div></li><li class="mitem" id="i-onion-rings"><div class="mitem__img"><img src="/img/food/onion-rings-sm.webp" srcset="/img/food/onion-rings-sm.webp 440w, /img/food/onion-rings-lg.webp 900w" sizes="132px" width="440" height="303" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Onion Rings* <span class="pcs">8 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1</b></summary><ul><li><b>1</b> <span>Glutine</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">4,50 €</span></div></li><li class="mitem" id="i-bastoncini-mozzarella"><div class="mitem__img"><img src="/img/food/bastoncini-mozzarella-sm.webp" srcset="/img/food/bastoncini-mozzarella-sm.webp 440w, /img/food/bastoncini-mozzarella-lg.webp 900w" sizes="132px" width="440" height="313" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Bastoncini di Mozzarella* <span class="pcs">6 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 7</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>7</b> <span>Latte</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">5,50 €</span></div></li><li class="mitem" id="i-hot-habanero"><div class="mitem__img"><img src="/img/food/hot-habanero-sm.webp" srcset="/img/food/hot-habanero-sm.webp 440w, /img/food/hot-habanero-lg.webp 755w" sizes="132px" width="440" height="308" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Hot Habanero* <span class="pcs">6 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 7</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>7</b> <span>Latte</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">4,50 €</span></div></li><li class="mitem" id="i-chicken-nuggets"><div class="mitem__img"><img src="/img/food/chicken-nuggets-sm.webp" srcset="/img/food/chicken-nuggets-sm.webp 440w, /img/food/chicken-nuggets-lg.webp 537w" sizes="132px" width="440" height="265" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Chicken Nuggets* <span class="pcs">6 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 6</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>6</b> <span>Soia</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">5,50 €</span></div></li><li class="mitem" id="i-chicken-popcorn"><div class="mitem__img"><img src="/img/food/chicken-popcorn-sm.webp" srcset="/img/food/chicken-popcorn-sm.webp 440w, /img/food/chicken-popcorn-lg.webp 900w" sizes="132px" width="440" height="407" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Chicken Popcorn* <span class="pcs">12 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1</b></summary><ul><li><b>1</b> <span>Glutine</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">6,90 €</span></div></li><li class="mitem" id="i-alette-grigliate"><div class="mitem__img"><img src="/img/food/alette-grigliate-sm.webp" srcset="/img/food/alette-grigliate-sm.webp 440w, /img/food/alette-grigliate-lg.webp 900w" sizes="132px" width="440" height="319" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Alette Grigliate <span class="pcs">6 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1</b></summary><ul><li><b>1</b> <span>Glutine</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">6,90 €</span></div></li><li class="mitem" id="i-chicken-party"><div class="mitem__img"><img src="/img/food/chicken-party-sm.webp" srcset="/img/food/chicken-party-sm.webp 440w, /img/food/chicken-party-lg.webp 900w" sizes="132px" width="440" height="427" alt="" loading="lazy" decoding="async"></div><div class="mitem__body"><h3>Chicken Party* <span class="pcs">6 pezzi</span></h3><details class="alg"><summary><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#info-circle"/></svg><span>Allergeni</span> <b>1, 3</b></summary><ul><li><b>1</b> <span>Glutine</span></li><li><b>3</b> <span>Uova</span></li></ul></details></div><div class="mitem__prices"><span class="price price--combo">6,90 €</span></div></li></ul></div></section>
+  <div class="wrap mpromo" id="promo"><section class="promo" aria-labelledby="promo-title"><div class="promo__in">
+      <div><span class="promo__days">Da lunedì a giovedì, a pranzo</span><h2 id="promo-title">Promo Pranzo</h2></div>
+      <ul class="promo__lines"><li><span class="promo__label"><span>Tutti i panini di pollo + patatine + bibita</span></span><span class="promo__price">10,90 €</span></li><li><span class="promo__label"><span>Tutti i panini di manzo + patatine + bibita</span><small>Big Bite 12,90 €</small></span><span class="promo__price">11,90 €</span></li></ul>
+  </div></section></div>
+  <section class="mcat" id="bevande" aria-labelledby="h-bevande"><div class="wrap"><div class="mcat__head"><div><h2 id="h-bevande">Bevande</h2><svg class="spatula" aria-hidden="true"><use href="/assets/icons.svg#spatula"/></svg></div><p>Fresche, calde e un dolce per finire.</p></div><div class="drinks"><div><h3>Bevande fredde</h3><ul class="dlist"><li><span><span class="n">Coca-Cola, Fanta, Sprite</span><span class="s">lattina 0,33 L</span></span><span class="dots"></span><span class="price">2,50 €</span></li><li><span><span class="n">Coca-Cola, Fanta, Sprite</span><span class="s">vetro 0,33 L</span></span><span class="dots"></span><span class="price">3,50 €</span></li><li><span><span class="n">Lemon Soda, Mojito Soda, Oran Soda</span><span class="s">lattina 0,33 L</span></span><span class="dots"></span><span class="price">2,50 €</span></li><li><span><span class="n">Tè freddo pesca / limone</span><span class="s">lattina 0,33 L</span></span><span class="dots"></span><span class="price">2,50 €</span></li><li><span><span class="n">Tè freddo pesca / limone</span><span class="s">bottiglia 0,5 L</span></span><span class="dots"></span><span class="price">3,00 €</span></li><li><span><span class="n">Chinotto</span></span><span class="dots"></span><span class="price">2,50 €</span></li><li><span><span class="n">Schweppes Tonica</span></span><span class="dots"></span><span class="price">2,50 €</span></li><li><span><span class="n">Red Bull</span></span><span class="dots"></span><span class="price">3,50 €</span></li><li><span><span class="n">Succo di frutta</span><span class="s">vari gusti</span></span><span class="dots"></span><span class="price">4,00 €</span></li><li><span><span class="n">Acqua naturale / frizzante</span><span class="s">0,5 L</span></span><span class="dots"></span><span class="price">1,50 €</span></li><li><span><span class="n">Acqua naturale / frizzante</span><span class="s">1 L</span></span><span class="dots"></span><span class="price">3,00 €</span></li></ul></div><div><h3>Caffetteria</h3><ul class="dlist"><li><span><span class="n">Caffè espresso</span></span><span class="dots"></span><span class="price">1,30 €</span></li><li><span><span class="n">Caffè lungo</span></span><span class="dots"></span><span class="price">1,30 €</span></li><li><span><span class="n">Caffè macchiato</span></span><span class="dots"></span><span class="price">1,30 €</span></li><li><span><span class="n">Caffè marocchino</span></span><span class="dots"></span><span class="price">1,50 €</span></li><li><span><span class="n">Caffè decaffeinato</span></span><span class="dots"></span><span class="price">1,50 €</span></li><li><span><span class="n">Caffè d&#x27;orzo</span></span><span class="dots"></span><span class="price">1,50 €</span></li><li><span><span class="n">Caffè al ginseng</span></span><span class="dots"></span><span class="price">1,50 €</span></li><li><span><span class="n">Cappuccino</span></span><span class="dots"></span><span class="price">1,60 €</span></li><li><span><span class="n">Caffè americano</span></span><span class="dots"></span><span class="price">1,60 €</span></li><li><span><span class="n">Latte macchiato</span></span><span class="dots"></span><span class="price">2,00 €</span></li><li><span><span class="n">Tè caldo</span></span><span class="dots"></span><span class="price">1,30 €</span></li></ul><h3>Dolce</h3><ul class="dlist"><li><span><span class="n">Baklava al pistacchio</span><span class="s">3 pezzi</span></span><span class="dots"></span><span class="price">4,00 €</span></li></ul></div></div></div></section>
+  <div class="wrap"><section class="legend mcat" id="allergeni" aria-labelledby="h-alg"><h2 id="h-alg">Elenco allergeni (Reg. UE 1169/2011)</h2><ol><li><b>1</b><span>Glutine</span></li><li><b>2</b><span>Crostacei</span></li><li><b>3</b><span>Uova</span></li><li><b>4</b><span>Pesce</span></li><li><b>5</b><span>Arachidi</span></li><li><b>6</b><span>Soia</span></li><li><b>7</b><span>Latte</span></li><li><b>8</b><span>Frutta a guscio</span></li><li><b>9</b><span>Sedano</span></li><li><b>10</b><span>Senape</span></li><li><b>11</b><span>Sesamo</span></li><li><b>12</b><span>Anidride solforosa e solfiti</span></li><li><b>13</b><span>Lupini</span></li><li><b>14</b><span>Molluschi</span></li></ol><p>Gli allergeni sono indicati accanto a ogni piatto con il numero di riferimento. Per qualsiasi informazione chiedi al nostro personale.</p><p>* Prodotto surgelato.</p><p>Tutta la nostra carne è 100% Halal. Prezzi in euro, IVA inclusa.</p></section></div>
+<!-- /@menu -->
+</main>
 
-    <!-- STICKY NAV -->
-    <div class="nav-wrapper" id="navWrapper">
-        <div class="nav-scroll">
-            <button class="nav-btn active" data-target="cover">Home</button>
-            <button class="nav-btn" data-target="allergeni">Allergeni</button>
-            <button class="nav-btn" data-target="manzo">Manzo</button>
-            <button class="nav-btn" data-target="pollo">Pollo</button>
-            <button class="nav-btn" data-target="piatti">Piatti</button>
-            <button class="nav-btn" data-target="vegetariano">Vegetariano</button>
-            <button class="nav-btn" data-target="snax">Snax</button>
-            <button class="nav-btn" data-target="bibite">Bibite</button>
-        </div>
-    </div>
+<div class="mbar" aria-label="Azioni rapide">
+  <a class="btn btn--ghost" href="tel:+3903411843474"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#telephone-fill"/></svg> <span>Chiama</span></a>
+  <a class="btn btn--primary" href="https://wa.me/393522787978" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg> <span>Ordina</span></a>
+  <a class="btn btn--ghost" href="/#prenota"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#calendar-event"/></svg> <span>Prenota</span></a>
+</div>
 
-    <!-- MENU CONTENT -->
-    <div class="menu-content">
-        <div class="menu-section" id="cover">
-            <img class="menu-page" src="img/page-1.jpg" alt="Gamila Panini — Copertina" loading="eager">
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="menu-section" id="allergeni">
-            <img class="menu-page" src="img/page-2.jpg" alt="Elenco Allergeni" loading="lazy">
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="menu-section" id="manzo">
-            <img class="menu-page" src="img/page-3.jpg" alt="Manzo" loading="lazy">
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="menu-section" id="pollo">
-            <img class="menu-page" src="img/page-4.jpg" alt="Pollo" loading="lazy">
-            <img class="menu-page" src="img/page-5.jpg" alt="Pollo — continua" loading="lazy">
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="menu-section" id="piatti">
-            <img class="menu-page" src="img/page-6.jpg" alt="Piatti" loading="lazy">
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="menu-section" id="vegetariano">
-            <img class="menu-page" src="img/page-7.jpg" alt="Vegetariano e Vegano" loading="lazy">
-        </div>
-
-        <div class="section-divider"></div>
-
-        <div class="menu-section" id="snax">
-            <img class="menu-page" src="img/page-8.jpg" alt="Snax" loading="lazy">
-        </div>
-
-        <div class="menu-section" id="bibite">
-            <img class="menu-page" src="img/page-9.jpg" alt="Snax e Bibite" loading="lazy">
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <div class="menu-footer">
-        <p class="allergen-note">
-            (*) Prodotto surgelato. (1,2,3...) Tabella dei principali allergeni.<br>
-            Per qualsiasi informazione sugli allergeni, chiedi al nostro personale.
-        </p>
-        <a href="../" class="brand-link">
-            <img src="img/logo-full.png" alt="Gamila Panini" style="height:28px;width:auto;">
-            gamilapanini.it
+<!-- @footer -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <a class="lockup" href="/">
+          <img class="lockup__emblem" src="/img/brand/gamila-emblem-160.webp" width="160" height="136" alt="" loading="lazy">
+          <span class="lockup__text">
+            <span class="lockup__name">GAMILA RISTORANTE</span>
+            <span class="lockup__tag">PIATTI <b>·</b> BURGER <b>·</b> POLLO</span>
+          </span>
         </a>
+        <p class="ftr__claim">Piatti, burger e pollo 100% Halal, preparati a mano ogni giorno nel cuore di Lecco.</p>
+        <div class="ftr__social">
+          <a href="https://www.instagram.com/gamila.ristorante/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#instagram"/></svg></a>
+          <a href="https://www.google.com/search?q=Gamila+Panini+Lecco" target="_blank" rel="noopener" aria-label="Google"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#google"/></svg></a>
+          <a href="https://wa.me/393522787978" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Esplora</h3>
+        <ul>
+          <li><a href="/#chi-siamo">Chi siamo</a></li>
+          <li><a href="/#piatti">I nostri piatti</a></li>
+          <li><a href="/menu/">Menù completo</a></li>
+          <li><a href="/#prenota">Prenota un tavolo</a></li>
+          <li><a href="/#dove-siamo">Dove siamo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contatti</h3>
+        <ul class="ftr__contact">
+          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#geo-alt-fill"/></svg><span>Piazza XX Settembre, 37<br>23900 Lecco (LC)</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#telephone-fill"/></svg><a href="tel:+3903411843474">0341 184 3474</a></li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"/></svg><a href="https://wa.me/393522787978" target="_blank" rel="noopener">352 278 7978</a></li>
+          <li><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#envelope-fill"/></svg><a href="mailto:gamilapanini@gmail.com">gamilapanini@gmail.com</a></li>
+        </ul>
+      </div>
     </div>
-
-    <!-- SCROLL TO TOP -->
-    <button class="scroll-top" id="scrollTop" aria-label="Torna su">&#8593;</button>
-
-    <script>
-        // === LOADER ===
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 600);
-        });
-        // Fallback: hide loader after 3s max
-        setTimeout(() => {
-            document.getElementById('loader').classList.add('hidden');
-        }, 3000);
-
-        // === INTERSECTION OBSERVER — fade in pages ===
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.menu-page').forEach(img => observer.observe(img));
-
-        // === STICKY NAV — active state on scroll ===
-        const sections = document.querySelectorAll('.menu-section');
-        const navBtns = document.querySelectorAll('.nav-btn');
-        const navWrapper = document.getElementById('navWrapper');
-
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.id;
-                    navBtns.forEach(btn => {
-                        btn.classList.toggle('active', btn.dataset.target === id);
-                    });
-                    // Auto-scroll nav to active button
-                    const activeBtn = document.querySelector(`.nav-btn[data-target="${id}"]`);
-                    if (activeBtn) {
-                        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                    }
-                }
-            });
-        }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
-
-        sections.forEach(sec => sectionObserver.observe(sec));
-
-        // === NAV CLICK ===
-        navBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const target = document.getElementById(btn.dataset.target);
-                if (target) {
-                    const navH = navWrapper.offsetHeight;
-                    const y = target.getBoundingClientRect().top + window.scrollY - navH - 8;
-                    window.scrollTo({ top: y, behavior: 'smooth' });
-                }
-            });
-        });
-
-        // === NAV SHADOW ON SCROLL ===
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    navWrapper.classList.toggle('scrolled', window.scrollY > 100);
-                    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 600);
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        });
-
-        // === SCROLL TO TOP ===
-        document.getElementById('scrollTop').addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    </script>
+    <div class="ftr__bottom">
+      <p>© 2026 Gamila Ristorante · P.IVA 14425780963 · <a href="/privacy/">Privacy e cookie</a> · <button type="button" data-cookie-prefs>Preferenze cookie</button></p>
+      <p>Foto di Lecco: Peomacri, Derbrauni — Wikimedia Commons, CC BY-SA 4.0</p>
+    </div>
+  </div>
+</footer>
+<div class="cookie" role="region" aria-label="Cookie">
+  <p>Usiamo i cookie di Google Analytics solo se acconsenti, per capire come viene usato il sito. Prenotazione e menù funzionano comunque. <a href="/privacy/#cookie">Maggiori informazioni</a></p>
+  <div class="cookie__btns">
+    <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Rifiuta</button>
+    <button type="button" class="btn btn--primary btn--sm" data-consent="granted">Accetta</button>
+  </div>
+</div>
+<!-- /@footer -->
+<script src="/assets/js/site.js?v=3" defer></script>
 </body>
 </html>

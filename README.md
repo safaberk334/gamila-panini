@@ -1,49 +1,28 @@
-# Gamila Panini Lecco
+# Gamila Ristorante — Lecco
 
-Official website for **Gamila Panini** — a halal grilled panini restaurant in the heart of Lecco, Italy.
+Sito ufficiale di **Gamila Ristorante** (Piatti · Burger · Pollo, 100% Halal), Piazza XX Settembre 37, Lecco.
 
-![Screenshot](screenshot.png)
+**Live:** [gamilapanini.it](https://gamilapanini.it) · **Menù (QR dei tavoli):** [gamilapanini.it/menu/](https://gamilapanini.it/menu/)
 
-## Live Site
+## Contenuto
 
-**[gamilapanini.it](https://gamilapanini.it)**
+- `index.html`: home (hero, chi siamo, piatti in evidenza, promo, prenotazione, dove siamo)
+- `menu/`: menù completo con bevande e allergeni (pagina aperta dal QR)
+- `privacy/`, `grazie/`, `404.html`
+- `assets/`: `css/site.css`, `js/site.js`, `icons.svg`, font self-hosted (GDPR)
+- `img/`: `brand/`, `food/` (WebP sm/lg), `lecco/`
+- `_headers`: cache e header di sicurezza
 
-## Features
+## Note tecniche
 
-- Fully responsive design (mobile-first)
-- Interactive digital menu with page-flip gallery
-- SEO optimized with Open Graph & structured data
-- Google Maps integration
-- WhatsApp order integration
-- Smooth scroll animations
-- Multi-section layout: Hero, Menu, About, Location, Contact
-- Favicon set for all devices
-- Sitemap & robots.txt for search engines
+- HTML/CSS/JS statico, nessun framework, hosting Netlify.
+- Prenotazioni: Netlify Forms (`prenotazione`) con notifica email e messaggio WhatsApp precompilato.
+- Google Analytics solo dopo consenso; Google Maps si carica al clic.
+- Menù, prezzi e blocchi comuni (header/footer) sono generati da un file dati con uno script di build esterno a questo repository: non modificare a mano i blocchi `<!-- @nome -->`.
 
-## Tech Stack
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
-
-## Project Structure
+## Pubblicazione
 
 ```
-gamila-panini/
-├── index.html          # Main page
-├── assets/
-│   ├── css/style.css   # Styles
-│   └── js/main.js      # Scripts
-├── img/                # Images & branding
-├── menu/               # Digital menu pages
-│   ├── index.html      # Menu viewer
-│   └── img/            # Menu page images
-├── sitemap.xml
-├── robots.txt
-└── favicon-*.png       # Favicons
+netlify deploy --dir . --site <SITE_ID> --alias anteprima   # anteprima
+netlify deploy --dir . --site <SITE_ID> --prod              # produzione
 ```
-
-## License
-
-MIT License
